@@ -1,0 +1,25 @@
+# termo.underlinelab.com.br · ferramenta interna das lojas, fora dos buscadores
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Sempre HTTPS (câmera e crypto.subtle exigem conexão segura)
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Nada de arquivos de controle do Git
+  RewriteRule (^|/)\.git - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header set Referrer-Policy "no-referrer"
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "DENY"
+  Header set Permissions-Policy "camera=(self), geolocation=(), microphone=()"
+  Header set Strict-Transport-Security "max-age=31536000"
+  # HTML e config de cada loja sempre conferidos; o código comum vai com ?v= e pode ficar em cache
+  <FilesMatch "\.(html|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

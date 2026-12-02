@@ -66,7 +66,7 @@ function montarTelas() {
   <div class="fase" id="indicador-fase" aria-live="polite"></div>
 </header>
 ${CONFIG.TESTE ? '<div class="faixa-demo">Modo teste · os termos saem com código TEST e podem ser descartados no receptor</div>' : ''}
-${L.demo && L.demo.ativo ? `<div class="faixa-demo">Demonstração · dados fictícios · PIN ${esc(L.demo.pin || "")}</div>` : ""}
+${L.demo && L.demo.ativo ? `<div class="faixa-demo">Demonstração · dados fictícios${CONFIG.PIN_LOCAL && !CONFIG.RECEPTOR_URL ? ` · PIN ${esc(CONFIG.PIN_LOCAL)}` : ''}</div>` : ""}
 
 <main>
 

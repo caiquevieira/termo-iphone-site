@@ -2447,7 +2447,7 @@ function iniciar() {
   });
 }
 
-// Link direto para o painel: termo.underlinelab.com.br/<loja>/#painel
+// Link direto para o painel: iphone.underlinelab.com.br/<loja>/#painel
 function abrirPeloEndereco() {
   // Cliente com link a distância: não passa pela entrada da loja (o link de uso único é a autorização)
   if (location.hash.startsWith(PREFIXO_LINK)) { abrirComoCliente(location.hash.slice(PREFIXO_LINK.length)); return; }

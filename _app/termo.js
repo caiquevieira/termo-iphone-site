@@ -117,10 +117,10 @@ ${L.demo && L.demo.ativo ? `<div class="faixa-demo">Demonstração · dados fict
     <div class="cartao">
       <div class="grade">
         <div class="campo"><label for="a-marca">Marca</label><input id="a-marca" data-campo="aparelho.marca" value="Apple" autocomplete="off"><div class="msg-erro"></div></div>
-        <div class="campo"><label for="a-modelo">Modelo</label><select id="a-modelo" data-campo="aparelho.modelo"><option value="">Escolha o modelo</option><optgroup label="iPhone 18 e Duo"><option>iPhone Duo</option><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option></optgroup><optgroup label="iPhone 17 e Air"><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 17e</option></optgroup><optgroup label="iPhone 16"><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option></optgroup><optgroup label="iPhone 15"><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option></optgroup><optgroup label="iPhone 14"><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option></optgroup><optgroup label="iPhone 13"><option>iPhone 13 Pro Max</option><option>iPhone 13 Pro</option><option>iPhone 13</option><option>iPhone 13 mini</option></optgroup><optgroup label="iPhone 12"><option>iPhone 12 Pro Max</option><option>iPhone 12 Pro</option><option>iPhone 12</option><option>iPhone 12 mini</option></optgroup><optgroup label="iPhone 11"><option>iPhone 11 Pro Max</option><option>iPhone 11 Pro</option><option>iPhone 11</option></optgroup><optgroup label="SE, XR e XS"><option>iPhone SE (3ª geração)</option><option>iPhone SE (2ª geração)</option><option>iPhone XR</option><option>iPhone XS Max</option><option>iPhone XS</option></optgroup></select><div class="msg-erro"></div></div>
+        <div class="campo"><label for="a-modelo">Modelo</label><select id="a-modelo" data-campo="aparelho.modelo" data-lista-modelo data-cor="#a-cor" data-arm="#a-arm"></select><div class="msg-erro"></div></div>
         <div class="campo"><label for="a-imei">IMEI</label><input id="a-imei" data-campo="aparelho.imei" autocomplete="off"><div class="msg-erro"></div></div>
-        <div class="campo"><label for="a-cor">Cor</label><input id="a-cor" data-campo="aparelho.cor" autocomplete="off"><div class="msg-erro"></div></div>
-        <div class="campo"><label for="a-arm">Capacidade de armazenamento</label><select id="a-arm" data-campo="aparelho.armazenamento"><option value="">Escolha</option><option>64 GB</option><option>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option><option>2 TB</option></select><div class="msg-erro"></div></div>
+        <div class="campo"><label for="a-cor">Cor</label><select id="a-cor" data-campo="aparelho.cor"></select><div class="msg-erro"></div></div>
+        <div class="campo"><label for="a-arm">Capacidade de armazenamento</label><select id="a-arm" data-campo="aparelho.armazenamento"></select><div class="msg-erro"></div></div>
         <div class="campo"><label for="a-bateria">Saúde da bateria (%)</label><input id="a-bateria" data-campo="aparelho.bateria" inputmode="numeric" maxlength="3" autocomplete="off"><div class="msg-erro"></div></div>
         <div class="grupo inteiro" data-grupo="aparelho.condicao"><span class="titulo">Condição do aparelho</span><div class="opcoes"></div><div class="msg-erro"></div></div>
         <div class="campo"><label for="a-grade">Estado físico (grade)</label>
@@ -153,10 +153,10 @@ ${L.demo && L.demo.ativo ? `<div class="faixa-demo">Demonstração · dados fict
       <h2>Aparelho recebido</h2>
       <div class="cartao">
         <div class="grade">
-          <div class="campo"><label for="t-modelo">Modelo</label><input id="t-modelo" data-campo="tradein.aparelho.modelo" list="lista-modelos" autocomplete="off"><div class="msg-erro"></div></div>
+          <div class="campo"><label for="t-modelo">Modelo</label><select id="t-modelo" data-campo="tradein.aparelho.modelo" data-lista-modelo data-cor="#t-cor" data-arm="#t-arm"></select><div class="msg-erro"></div></div>
           <div class="campo"><label for="t-imei">IMEI</label><input id="t-imei" data-campo="tradein.aparelho.imei" autocomplete="off"><div class="msg-erro"></div></div>
-          <div class="campo"><label for="t-cor">Cor</label><input id="t-cor" data-campo="tradein.aparelho.cor" autocomplete="off"><div class="msg-erro"></div></div>
-          <div class="campo"><label for="t-arm">Armazenamento</label><select id="t-arm" data-campo="tradein.aparelho.armazenamento"><option value="">Escolha</option><option>64 GB</option><option>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option><option>2 TB</option></select><div class="msg-erro"></div></div>
+          <div class="campo"><label for="t-cor">Cor</label><select id="t-cor" data-campo="tradein.aparelho.cor"></select><div class="msg-erro"></div></div>
+          <div class="campo"><label for="t-arm">Armazenamento</label><select id="t-arm" data-campo="tradein.aparelho.armazenamento"></select><div class="msg-erro"></div></div>
         </div>
         <p class="aviso">No PDF, estes dados saem no início das “Observações” do checklist, sem alterar o texto do termo.</p>
       </div>
@@ -494,20 +494,6 @@ ${L.demo && L.demo.ativo ? `<div class="faixa-demo">Demonstração · dados fict
 
 </main>
 
-<datalist id="lista-modelos">
-  <option>iPhone Duo</option><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option>
-  <option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 17e</option>
-  <option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option>
-  <option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option>
-  <option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option>
-  <option>iPhone 13 Pro Max</option><option>iPhone 13 Pro</option><option>iPhone 13</option><option>iPhone 13 mini</option>
-  <option>iPhone 12 Pro Max</option><option>iPhone 12 Pro</option><option>iPhone 12</option><option>iPhone 12 mini</option>
-  <option>iPhone 11 Pro Max</option><option>iPhone 11 Pro</option><option>iPhone 11</option>
-  <option>iPhone SE (3ª geração)</option><option>iPhone SE (2ª geração)</option><option>iPhone XR</option><option>iPhone XS Max</option><option>iPhone XS</option>
-</datalist>
-<datalist id="lista-armazenamento">
-  <option>64 GB</option><option>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option><option>2 TB</option>
-</datalist>
 `;
 }
 
@@ -1326,7 +1312,102 @@ function criarOpcoes(grupoEl, nome, opcoes) {
     `<label><input type="radio" name="${nome}" value="${escapar(valor)}">${escapar(rotulo)}</label>`).join('');
 }
 
+// ── Catálogo de iPhones: modelos, cores e capacidades oficiais da Apple ──
+// Alimenta as listas de modelo, cor e armazenamento do aparelho vendido e do recebido na troca.
+// Modelo novo: acrescente uma linha no grupo certo (cores e capacidades conforme a ficha técnica da Apple).
+const ARM_64_256 = ['64 GB', '128 GB', '256 GB'];
+const ARM_128_512 = ['128 GB', '256 GB', '512 GB'];
+const ARM_128_1T = ['128 GB', '256 GB', '512 GB', '1 TB'];
+const ARM_256_1T = ['256 GB', '512 GB', '1 TB'];
+const ARM_256_2T = ['256 GB', '512 GB', '1 TB', '2 TB'];
+const CATALOGO_IPHONES = [
+  ['iPhone 18 e Duo', [
+    ['iPhone Duo', ['Céu noturno', 'Branco-estrela'], ARM_256_2T],
+    ['iPhone 18 Pro Max', ['Preto', 'Prateado', 'Glacial', 'Bordô'], ARM_256_2T],
+    ['iPhone 18 Pro', ['Preto', 'Prateado', 'Glacial', 'Bordô'], ARM_256_2T]
+  ]],
+  ['iPhone 17 e Air', [
+    ['iPhone 17 Pro Max', ['Prateado', 'Laranja-cósmico', 'Azul-intenso'], ARM_256_2T],
+    ['iPhone 17 Pro', ['Prateado', 'Laranja-cósmico', 'Azul-intenso'], ARM_256_1T],
+    ['iPhone Air', ['Preto-espacial', 'Branco-nuvem', 'Dourado-claro', 'Azul-céu'], ARM_256_1T],
+    ['iPhone 17', ['Preto', 'Branco', 'Azul-névoa', 'Sálvia', 'Lavanda'], ['256 GB', '512 GB']],
+    ['iPhone 17e', ['Preto', 'Branco', 'Rosa-pálido'], ['256 GB', '512 GB']]
+  ]],
+  ['iPhone 16', [
+    ['iPhone 16 Pro Max', ['Titânio-deserto', 'Titânio natural', 'Titânio branco', 'Titânio preto'], ARM_256_1T],
+    ['iPhone 16 Pro', ['Titânio-deserto', 'Titânio natural', 'Titânio branco', 'Titânio preto'], ARM_128_1T],
+    ['iPhone 16 Plus', ['Preto', 'Branco', 'Rosa', 'Verde-acinzentado', 'Ultramarino'], ARM_128_512],
+    ['iPhone 16', ['Preto', 'Branco', 'Rosa', 'Verde-acinzentado', 'Ultramarino'], ARM_128_512],
+    ['iPhone 16e', ['Preto', 'Branco'], ARM_128_512]
+  ]],
+  ['iPhone 15', [
+    ['iPhone 15 Pro Max', ['Titânio natural', 'Titânio azul', 'Titânio branco', 'Titânio preto'], ARM_256_1T],
+    ['iPhone 15 Pro', ['Titânio natural', 'Titânio azul', 'Titânio branco', 'Titânio preto'], ARM_128_1T],
+    ['iPhone 15 Plus', ['Preto', 'Azul', 'Verde', 'Amarelo', 'Rosa'], ARM_128_512],
+    ['iPhone 15', ['Preto', 'Azul', 'Verde', 'Amarelo', 'Rosa'], ARM_128_512]
+  ]],
+  ['iPhone 14', [
+    ['iPhone 14 Pro Max', ['Preto-espacial', 'Prateado', 'Dourado', 'Roxo-profundo'], ARM_128_1T],
+    ['iPhone 14 Pro', ['Preto-espacial', 'Prateado', 'Dourado', 'Roxo-profundo'], ARM_128_1T],
+    ['iPhone 14 Plus', ['Meia-noite', 'Estelar', 'Azul', 'Roxo', 'Amarelo', '(PRODUCT)RED'], ARM_128_512],
+    ['iPhone 14', ['Meia-noite', 'Estelar', 'Azul', 'Roxo', 'Amarelo', '(PRODUCT)RED'], ARM_128_512]
+  ]],
+  ['iPhone 13', [
+    ['iPhone 13 Pro Max', ['Grafite', 'Dourado', 'Prateado', 'Azul-sierra', 'Verde-alpino'], ARM_128_1T],
+    ['iPhone 13 Pro', ['Grafite', 'Dourado', 'Prateado', 'Azul-sierra', 'Verde-alpino'], ARM_128_1T],
+    ['iPhone 13', ['Meia-noite', 'Estelar', 'Azul', 'Rosa', 'Verde', '(PRODUCT)RED'], ARM_128_512],
+    ['iPhone 13 mini', ['Meia-noite', 'Estelar', 'Azul', 'Rosa', 'Verde', '(PRODUCT)RED'], ARM_128_512]
+  ]],
+  ['iPhone 12', [
+    ['iPhone 12 Pro Max', ['Grafite', 'Prateado', 'Dourado', 'Azul-pacífico'], ARM_128_512],
+    ['iPhone 12 Pro', ['Grafite', 'Prateado', 'Dourado', 'Azul-pacífico'], ARM_128_512],
+    ['iPhone 12', ['Preto', 'Branco', 'Azul', 'Verde', 'Roxo', '(PRODUCT)RED'], ARM_64_256],
+    ['iPhone 12 mini', ['Preto', 'Branco', 'Azul', 'Verde', 'Roxo', '(PRODUCT)RED'], ARM_64_256]
+  ]],
+  ['iPhone 11', [
+    ['iPhone 11 Pro Max', ['Cinza-espacial', 'Prateado', 'Dourado', 'Verde-meia-noite'], ['64 GB', '256 GB', '512 GB']],
+    ['iPhone 11 Pro', ['Cinza-espacial', 'Prateado', 'Dourado', 'Verde-meia-noite'], ['64 GB', '256 GB', '512 GB']],
+    ['iPhone 11', ['Preto', 'Branco', 'Verde', 'Amarelo', 'Roxo', '(PRODUCT)RED'], ARM_64_256]
+  ]],
+  ['SE, XR e XS', [
+    ['iPhone SE (3ª geração)', ['Meia-noite', 'Estelar', '(PRODUCT)RED'], ARM_64_256],
+    ['iPhone SE (2ª geração)', ['Preto', 'Branco', '(PRODUCT)RED'], ARM_64_256],
+    ['iPhone XR', ['Preto', 'Branco', 'Azul', 'Amarelo', 'Coral', '(PRODUCT)RED'], ARM_64_256],
+    ['iPhone XS Max', ['Cinza-espacial', 'Prateado', 'Dourado'], ['64 GB', '256 GB', '512 GB']],
+    ['iPhone XS', ['Cinza-espacial', 'Prateado', 'Dourado'], ['64 GB', '256 GB', '512 GB']]
+  ]]
+];
+const IPHONE_POR_MODELO = {};
+CATALOGO_IPHONES.forEach(([, modelos]) => modelos.forEach(([nome, cores, arm]) => { IPHONE_POR_MODELO[nome] = { cores, arm }; }));
+
+function preencherSelect(sel, vazio, opcoes) {
+  const atual = sel.value;
+  sel.innerHTML = `<option value="">${escapar(vazio)}</option>` + opcoes.map((o) => `<option>${escapar(o)}</option>`).join('');
+  sel.value = opcoes.includes(atual) ? atual : '';
+  sel.disabled = !opcoes.length;
+}
+
+// Cor e armazenamento seguem o modelo escolhido; sem modelo, ficam travados.
+function atualizarListasIphone() {
+  $$('select[data-lista-modelo]').forEach((sel) => {
+    const info = IPHONE_POR_MODELO[sel.value];
+    preencherSelect($(sel.dataset.cor), info ? 'Escolha a cor' : 'Escolha o modelo primeiro', info ? info.cores : []);
+    preencherSelect($(sel.dataset.arm), info ? 'Escolha' : 'Escolha o modelo primeiro', info ? info.arm : []);
+  });
+}
+
+function montarListasIphone() {
+  const html = '<option value="">Escolha o modelo</option>' + CATALOGO_IPHONES.map(([grupo, modelos]) =>
+    `<optgroup label="${escapar(grupo)}">${modelos.map(([nome]) => `<option>${escapar(nome)}</option>`).join('')}</optgroup>`).join('');
+  $$('select[data-lista-modelo]').forEach((sel) => {
+    sel.innerHTML = html;
+    sel.addEventListener('change', atualizarListasIphone);
+  });
+  atualizarListasIphone();
+}
+
 function montarFormularios() {
+  montarListasIphone();
   const grupos = {
     'aparelho.condicao': Object.entries(ROTULOS.condicao),
     'aparelho.funcionamento': Object.entries(ROTULOS.funcionamento),
@@ -1398,6 +1479,7 @@ function lerTela(tela) {
 
 function limparFormularios() {
   $$('[data-campo]').forEach((el) => { el.value = el.id === 'a-marca' ? 'Apple' : ''; });
+  atualizarListasIphone();
   $('#campo-estado-obs').classList.add('oculto');
   $$('input[type=radio], .aceite input').forEach((el) => { el.checked = false; });
   $('#bloco-tradein').classList.add('oculto');

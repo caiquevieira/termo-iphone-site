@@ -117,7 +117,7 @@ ${L.demo && L.demo.ativo ? `<div class="faixa-demo">Demonstração · dados fict
     <div class="cartao">
       <div class="grade">
         <div class="campo"><label for="a-marca">Marca</label><input id="a-marca" data-campo="aparelho.marca" value="Apple" autocomplete="off"><div class="msg-erro"></div></div>
-        <div class="campo"><label for="a-modelo">Modelo</label><input id="a-modelo" data-campo="aparelho.modelo" list="lista-modelos" autocomplete="off" placeholder="Ex.: iPhone 15 Pro"><div class="msg-erro"></div></div>
+        <div class="campo"><label for="a-modelo">Modelo</label><select id="a-modelo" data-campo="aparelho.modelo"><option value="">Escolha o modelo</option><optgroup label="iPhone 18 e Duo"><option>iPhone Duo</option><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option></optgroup><optgroup label="iPhone 17 e Air"><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 17e</option></optgroup><optgroup label="iPhone 16"><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option></optgroup><optgroup label="iPhone 15"><option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option></optgroup><optgroup label="iPhone 14"><option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option></optgroup><optgroup label="iPhone 13"><option>iPhone 13 Pro Max</option><option>iPhone 13 Pro</option><option>iPhone 13</option><option>iPhone 13 mini</option></optgroup><optgroup label="iPhone 12"><option>iPhone 12 Pro Max</option><option>iPhone 12 Pro</option><option>iPhone 12</option><option>iPhone 12 mini</option></optgroup><optgroup label="iPhone 11"><option>iPhone 11 Pro Max</option><option>iPhone 11 Pro</option><option>iPhone 11</option></optgroup><optgroup label="SE, XR e XS"><option>iPhone SE (3ª geração)</option><option>iPhone SE (2ª geração)</option><option>iPhone XR</option><option>iPhone XS Max</option><option>iPhone XS</option></optgroup></select><div class="msg-erro"></div></div>
         <div class="campo"><label for="a-imei">IMEI</label><input id="a-imei" data-campo="aparelho.imei" autocomplete="off"><div class="msg-erro"></div></div>
         <div class="campo"><label for="a-cor">Cor</label><input id="a-cor" data-campo="aparelho.cor" autocomplete="off"><div class="msg-erro"></div></div>
         <div class="campo"><label for="a-arm">Capacidade de armazenamento</label><select id="a-arm" data-campo="aparelho.armazenamento"><option value="">Escolha</option><option>64 GB</option><option>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option><option>2 TB</option></select><div class="msg-erro"></div></div>
@@ -495,8 +495,8 @@ ${L.demo && L.demo.ativo ? `<div class="faixa-demo">Demonstração · dados fict
 </main>
 
 <datalist id="lista-modelos">
-  <option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option><option>iPhone 18</option><option>iPhone Duo</option>
-  <option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option>
+  <option>iPhone Duo</option><option>iPhone 18 Pro Max</option><option>iPhone 18 Pro</option>
+  <option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option><option>iPhone 17e</option>
   <option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option>
   <option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15 Plus</option><option>iPhone 15</option>
   <option>iPhone 14 Pro Max</option><option>iPhone 14 Pro</option><option>iPhone 14 Plus</option><option>iPhone 14</option>
